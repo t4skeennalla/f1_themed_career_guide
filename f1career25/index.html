@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>F1 Career Path Finder</title>
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@300;400;500;600;700&family=Oswald:wght@200;300;400;500;600;700&family=Bebas+Neue&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loading-container">
+            <div class="f1-logo">
+                <div class="f1-logo-text">F1</div>
+            </div>
+            <div class="loading-spinner"></div>
+            <div class="loading-text">Preparing Your Race...</div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <div class="f1-logo-small">
+                    <div class="f1-logo-text-small">F1</div>
+                </div>
+                <span class="nav-title">CAREER FINDER</span>
+            </div>
+            <div class="nav-menu">
+                <a href="#" onclick="showSection('home')" class="nav-link">HOME</a>
+                <a href="#" onclick="showSection('quiz')" class="nav-link">RACE</a>
+                <a href="#" onclick="showSection('results')" class="nav-link">PODIUM</a>
+                <a href="#" onclick="showSection('universe')" class="nav-link">GARAGE</a>
+                <a href="#" onclick="showSection('careers')" class="nav-link">PIT LANE</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Home Section -->
+    <section id="home" class="section active">
+        <div class="hero-container">
+            <div class="hero-bg">
+                <div class="checkered-pattern"></div>
+                <div class="hero-overlay"></div>
+            </div>
+            
+            <div class="hero-content">
+                <div class="hero-title-container">
+                    <h1 class="hero-title">
+                        <span class="title-line">F1 CAREER</span>
+                        <span class="title-line highlight">PATH FINDER</span>
+                    </h1>
+                    <div class="title-underline"></div>
+                </div>
+                <p class="hero-subtitle">Discover your perfect career through our F1-inspired personality quiz</p>
+                <button onclick="startQuiz()" class="start-race-btn">
+                    <span class="btn-text">START YOUR RACE</span>
+                    <div class="btn-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                </button>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <span class="stat-number">10</span>
+                        <span class="stat-label">QUESTIONS</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">60+</span>
+                        <span class="stat-label">CAREERS</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">100%</span>
+                        <span class="stat-label">PERSONALIZED</span>
+                    </div>
+                </div>
+            </div>
+            <div class="floating-elements">
+                <div class="floating-element element-1"></div>
+                <div class="floating-element element-2"></div>
+                <div class="floating-element element-3"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quiz Section -->
+    <section id="quiz" class="section">
+        <div class="quiz-container">
+            <div class="track-container">
+                <div class="track-bg">
+                    <div class="track-lines"></div>
+                    <div class="track-curbs"></div>
+                </div>
+                <div class="track">
+                    <div class="track-inner"></div>
+                    <div class="car" id="raceCar">
+                        <div class="car-body"></div>
+                        <div class="car-wing"></div>
+                        <div class="car-wheel wheel-front"></div>
+                        <div class="car-wheel wheel-back"></div>
+                    </div>
+                </div>
+                <div class="lap-counter">
+                    <div class="lap-text">LAP</div>
+                    <div class="lap-number"><span id="currentLap">1</span> / 10</div>
+                </div>
+                <div class="speedometer">
+                    <div class="speed-needle" id="speedNeedle"></div>
+                    <div class="speed-marks"></div>
+                </div>
+            </div>
+            <div class="question-panel" id="questionPanel">
+                <div class="question-header">
+                    <div class="question-number">QUESTION <span id="questionNumber">1</span></div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                </div>
+                <h2 class="question-text" id="questionText">Question 1</h2>
+                <div class="answer-options" id="answerOptions"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Results Section -->
+    <section id="results" class="section">
+        <div class="results-container">
+            <div class="results-header">
+                <h2 class="results-title">YOUR CAREER PODIUM</h2>
+                <div class="confetti"></div>
+            </div>
+            
+            <div class="podium-container">
+                <div class="podium-bg"></div>
+                <div class="podium" id="podium">
+                    <!-- Podium positions will be dynamically generated -->
+                </div>
+            </div>
+            
+            <div class="results-details">
+                <h3 class="section-title">TOP CAREER MATCHES</h3>
+                <div class="career-list" id="careerList">
+                    <!-- Career cards will be dynamically generated -->
+                </div>
+            </div>
+            
+            <div class="results-actions">
+                <button onclick="showSection('universe')" class="action-btn">
+                    <span>EXPLORE CAREER GARAGE</span>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" fill="currentColor"/>
+                    </svg>
+                </button>
+                <button onclick="restartQuiz()" class="action-btn secondary">
+                    <span>RESTART RACE</span>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M1 4V10H7M23 20V14H17M20.49 9C19.79 5.91 17.45 3.39 14.35 2.36C11.25 1.33 7.86 1.68 5.05 3.31L1 6M23 18L19 20.69C16.19 22.32 12.8 22.67 9.7 21.64C6.6 20.61 4.26 18.09 3.56 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Universe Section (Now F1 Garage) -->
+    <section id="universe" class="section">
+        <div class="universe-container">
+            <div class="garage-bg"></div>
+            <div class="section-header">
+                <h2 class="section-title">F1 CAREER GARAGE</h2>
+                <p class="section-subtitle">Explore your career possibilities in our F1 garage</p>
+            </div>
+            
+            <div class="garage-visual" id="universeContainer">
+                <!-- F1 cars will be dynamically generated -->
+            </div>
+            
+            <div class="traits-container">
+                <h3 class="section-title">YOUR PERSONALITY TRAITS</h3>
+                <div class="radar-chart">
+                    <canvas id="radarCanvas" width="300" height="300"></canvas>
+                </div>
+            </div>
+            
+            <div class="alternative-careers">
+                <h3 class="section-title">ALTERNATIVE CAREER PATHS</h3>
+                <div class="careers-grid" id="alternativeCareers">
+                    <!-- Alternative career cards will be dynamically generated -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Careers Database Section -->
+    <section id="careers" class="section">
+        <div class="careers-container">
+            <div class="section-header">
+                <h2 class="section-title">PIT LANE - CAREER DATABASE</h2>
+                <p class="section-subtitle">Explore all available career paths</p>
+            </div>
+            <div class="careers-grid" id="allCareers">
+                <!-- All careers will be displayed here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Chatbot -->
+    <div class="chatbot" id="chatbot">
+        <div class="chatbot-header">
+            <div class="chatbot-avatar">
+                <div class="avatar-helmet"></div>
+            </div>
+            <span class="chatbot-title">F1 CAREER ASSISTANT</span>
+            <button onclick="toggleChatbot()" class="chatbot-close">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M18 6L6 18M6 6L18 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </button>
+        </div>
+        <div class="chatbot-messages" id="chatbotMessages">
+            <div class="message bot-message">
+                <div class="message-avatar">
+                    <div class="avatar-helmet-small"></div>
+                </div>
+                <div class="message-content">
+                    <p>Hello! I'm your F1 Career Assistant. Ready to find your perfect career path?</p>
+                </div>
+            </div>
+        </div>
+        <div class="chatbot-input">
+            <input type="text" id="chatbotInput" placeholder="Ask me about careers...">
+            <button onclick="sendChatMessage()" class="send-btn">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M22 2L11 13M22 2L15 22L11 13L2 9L22 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </button>
+        </div>
+    </div>
+    
+    <div class="chatbot-toggle" onclick="toggleChatbot()">
+        <div class="chat-toggle-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M21 15C21 15.5304 20.7893 16.0391 20.4142 16.4142C20.0391 16.7893 19.5304 17 19 17H7L3 21V5C3 4.46957 3.21071 3.96086 3.58579 3.58579C3.96086 3.21071 4.46957 3 5 3H19C19.5304 3 20.0391 3.21071 20.4142 3.58579C20.7893 3.96086 21 4.46957 21 5V15Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+        </div>
+    </div>
+
+    <!-- Career Modal -->
+    <div id="careerModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle" class="modal-title"></h2>
+                <button onclick="closeModal()" class="modal-close">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M18 6L6 18M6 6L18 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </button>
+            </div>
+            <div id="modalContent" class="modal-body"></div>
+        </div>
+    </div>
+
+    <!-- Watermark -->
+    <div class="watermark">Made by: Taskeen Nalla</div>
+
+    <script src="script.js"></script>
+</body>
+</html>
